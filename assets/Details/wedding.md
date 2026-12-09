@@ -4,7 +4,7 @@
 
 **Ch. Prasanth**
 
-**Parents** - Father: Sri Nagireddy Atchayyanaidu - Mother: Smt. Ammajji
+**Parents** - Father: Sri Kanigiri Chitti Babu (Late) - Mother: Smt. Satyavathi
 
 ## Bride
 
@@ -19,7 +19,7 @@ Prabhavathi
 Etikoppaka Village
 
 [View Venue on Google
-Maps](https://maps.app.goo.gl/St7qpnpCGyXSFdwC7?g_st=aw)
+Maps](https://maps.app.goo.gl/k5LZze5bWyCcpVCz6?g_st=aw)
 
 ## Event Schedule
 
@@ -37,4 +37,4 @@ Maps](https://maps.app.goo.gl/St7qpnpCGyXSFdwC7?g_st=aw)
 
 **With warm regards,**\
 **Welcomed by**\
-Sri Nagireddy Atchayyanaidu & Smt. Ammajji
+Sri Kanigiri Chitti Babu (Late) & Smt. Satyavathi

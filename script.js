@@ -24,11 +24,12 @@ const WEDDING_CONFIG = {
     name: 'My Residency',
     address: 'Etikoppaka Village',
     mapsQuery: 'My+Residency+Etikoppaka+Village',
-    mapsUrl: 'https://maps.app.goo.gl/St7qpnpCGyXSFdwC7?g_st=aw'
+    mapsUrl: 'https://maps.app.goo.gl/k5LZze5bWyCcpVCz6?g_st=aw'
   },
   rsvp: {
     enabled: true,         // Toggle false to completely hide RSVP section & links
-    isDemoMode: true       // Set to false when connecting to a production backend
+    isDemoMode: false,
+    endpoint: 'https://script.google.com/macros/s/AKfycbyl5jTlZhViWEaOwej4orEYl3jl74eZ_gJYXfPFSAoHY1tHRejVKRQya-S1b6dgn5o/exec'
   },
   events: [
     {
@@ -371,12 +372,9 @@ function initEventsCalendar() {
       return;
     }
 
-    const destination = [venueName, venueAddress].filter(Boolean).join(', ');
     const eventMapsUrl = typeof event.mapsUrl === 'string' && event.mapsUrl.trim()
       ? event.mapsUrl.trim()
-      : (venueName === WEDDING_CONFIG.venue.name && WEDDING_CONFIG.venue.mapsUrl
-          ? WEDDING_CONFIG.venue.mapsUrl
-          : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`);
+      : WEDDING_CONFIG.venue.mapsUrl;
     link.href = eventMapsUrl;
     link.hidden = false;
 
@@ -835,25 +833,35 @@ function initRsvpSection() {
 
 /**
  * Isolated RSVP submission logic.
- * Demonstrates clean separation of concerns: in production, replace with fetch() to Google Sheets,
- * Firebase, Supabase, or custom REST endpoint.
+ * Sends responses to a Google Apps Script Web App connected to the wedding Google Sheet.
  */
 async function submitRsvp(data) {
   if (WEDDING_CONFIG.rsvp.isDemoMode) {
     // Demonstration simulated delay
     console.info('[RSVP Demo Mode] Response captured locally:', data);
     return new Promise((resolve) => setTimeout(resolve, 600));
-  } else {
-    // Production Example:
-    /*
-    const response = await fetch('https://your-api-endpoint.com/rsvp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    if (!response.ok) throw new Error('Submission failed');
-    return await response.json();
-    */
-    return Promise.resolve({ success: true });
   }
+
+  const endpoint = String(WEDDING_CONFIG.rsvp.endpoint || '').trim();
+  if (!endpoint) {
+    throw new Error('RSVP endpoint URL is not configured.');
+  }
+
+  // Use text/plain to avoid CORS preflight (OPTIONS), which Google Apps Script does not handle.
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Submission failed with status ${response.status}`);
+  }
+
+  const result = await response.json();
+  if (!result || result.success !== true) {
+    throw new Error((result && result.error) || 'Submission was not confirmed by server.');
+  }
+
+  return result;
 }
