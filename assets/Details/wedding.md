@@ -37,4 +37,4 @@ Maps](https://maps.app.goo.gl/k5LZze5bWyCcpVCz6?g_st=aw)
 
 **With warm regards,**\
 **Welcomed by**\
-Sri Kanigiri Chitti Babu (Late) & Smt. Satyavathi
+Sri Nagireddy Atchayyanaidu & Smt. Ammajji
