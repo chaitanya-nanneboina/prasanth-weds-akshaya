@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="ivoryBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFCF7"/>
+      <stop offset="100%" stop-color="#F7EBDD"/>
+    </linearGradient>
+    <linearGradient id="antiqueGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C99E5C"/>
+      <stop offset="50%" stop-color="#A67C42"/>
+      <stop offset="100%" stop-color="#876332"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Ivory Base -->
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="url(#ivoryBg)"/>
+
+  <!-- Symmetrical Luxury Gold Frame -->
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="url(#antiqueGold)" stroke-width="12"/>
+  <rect x="46" y="46" width="420" height="420" rx="58" fill="none" stroke="#C89E5D" stroke-width="3" opacity="0.5"/>
+
+  <!-- Subtle Symmetrical Diamond Flourishes -->
+  <g fill="#B58A4D">
+    <polygon points="256,14 266,24 256,34 246,24"/>
+    <polygon points="256,478 266,488 256,498 246,488"/>
+  </g>
+
+  <!-- Intertwined Serif Monogram: P & A -->
+  <text x="158" y="340"
+        font-family="'Garamond', 'Baskerville Old Face', 'Palatino Linotype', serif"
+        font-size="272"
+        font-weight="600"
+        fill="url(#antiqueGold)"
+        text-anchor="middle">P</text>
+
+  <text x="356" y="340"
+        font-family="'Garamond', 'Baskerville Old Face', 'Palatino Linotype', serif"
+        font-size="272"
+        font-weight="600"
+        fill="url(#antiqueGold)"
+        text-anchor="middle">A</text>
+
+  <!-- Delicate Intertwining Ampersand -->
+  <text x="256" y="308"
+        font-family="'Garamond', 'Palatino Linotype', serif"
+        font-size="118"
+        font-style="italic"
+        font-weight="600"
+        fill="#FFF7EE"
+        stroke="#FFF7EE"
+        stroke-width="20"
+        stroke-linejoin="round"
+        text-anchor="middle">&amp;</text>
+  <text x="256" y="308"
+        font-family="'Garamond', 'Palatino Linotype', serif"
+        font-size="118"
+        font-style="italic"
+        font-weight="600"
+        fill="#8F6D3D"
+        text-anchor="middle">&amp;</text>
+</svg>
